@@ -1,0 +1,369 @@
+/* ===== DESIGN SYSTEM — Premium Glassmorphism ===== */
+
+/* --- CSS Variables --- */
+:root {
+  --bg-primary: #0a0a1a;
+  --bg-secondary: #12122a;
+  --glass: rgba(255, 255, 255, 0.06);
+  --glass-border: rgba(255, 255, 255, 0.12);
+  --glass-hover: rgba(255, 255, 255, 0.1);
+  --accent-purple: #8B5CF6;
+  --accent-indigo: #6366F1;
+  --accent-cyan: #06B6D4;
+  --accent-emerald: #10B981;
+  --accent-rose: #F43F5E;
+  --accent-amber: #F59E0B;
+  --text-primary: #FFFFFF;
+  --text-secondary: rgba(255, 255, 255, 0.7);
+  --text-muted: rgba(255, 255, 255, 0.4);
+  --gradient-main: linear-gradient(135deg, #0a0a1a 0%, #1a1040 25%, #0f1f3d 50%, #151030 75%, #0a0a1a 100%);
+  --gradient-accent: linear-gradient(135deg, #8B5CF6, #6366F1, #06B6D4);
+  --gradient-button: linear-gradient(135deg, #8B5CF6 0%, #6366F1 50%, #4F46E5 100%);
+  --shadow-glow: 0 0 30px rgba(139, 92, 246, 0.15);
+  --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.4);
+  --radius-lg: 20px;
+  --radius-md: 12px;
+  --radius-sm: 8px;
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* --- Reset & Base --- */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* --- Animated Background --- */
+.signup-login {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: var(--gradient-main);
+  background-size: 300% 300%;
+  animation: gradientShift 12s ease infinite;
+  font-family: 'Inter', 'Poppins', sans-serif;
+  color: var(--text-primary);
+  padding: 20px;
+}
+
+.signup-login::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background:
+    radial-gradient(circle at 20% 80%, rgba(139, 92, 246, 0.12) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(6, 182, 212, 0.08) 0%, transparent 50%),
+    radial-gradient(circle at 50% 50%, rgba(99, 102, 241, 0.06) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.signup-login > * {
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes gradientShift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* --- Glass Card (Signup & Login) --- */
+.signup-box,
+.signup-box1 {
+  background: var(--glass);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card), var(--shadow-glow);
+  width: 100%;
+  max-width: 480px;
+  padding: 40px 36px;
+  animation: cardFloat 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+@keyframes cardFloat {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* --- Headings --- */
+.heading {
+  font-size: 32px;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 8px;
+  background: var(--gradient-accent);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: -0.5px;
+}
+
+.sub-heading {
+  text-align: center;
+  color: var(--text-secondary);
+  font-size: 15px;
+  margin-bottom: 24px;
+  font-weight: 400;
+}
+
+/* --- Form Labels --- */
+b, label, .field-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  display: block;
+  margin-bottom: 6px;
+  margin-left: 2px;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+}
+
+/* --- Field Group --- */
+.field {
+  margin-bottom: 20px;
+}
+
+/* --- Inputs --- */
+.inp {
+  width: 100%;
+  height: 52px;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--glass-border);
+  padding: 0 18px;
+  font-size: 16px;
+  font-weight: 400;
+  font-family: inherit;
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.04);
+  transition: var(--transition);
+  outline: none;
+  box-sizing: border-box;
+  margin: 0;
+}
+
+.inp:focus {
+  border-color: var(--accent-purple);
+  background: rgba(139, 92, 246, 0.06);
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.15), 0 0 20px rgba(139, 92, 246, 0.08);
+}
+
+.inp::placeholder {
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+/* --- Buttons --- */
+.submit-button {
+  width: 100%;
+  height: 52px;
+  border-radius: var(--radius-md);
+  border: none;
+  font-size: 16px;
+  font-weight: 600;
+  font-family: inherit;
+  color: #FFFFFF;
+  background: var(--gradient-button);
+  cursor: pointer;
+  transition: var(--transition);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  margin-top: 8px;
+  box-sizing: border-box;
+  position: relative;
+  overflow: hidden;
+}
+
+.submit-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+  transition: left 0.5s ease;
+}
+
+.submit-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(139, 92, 246, 0.4), 0 0 40px rgba(139, 92, 246, 0.15);
+}
+
+.submit-button:hover::before {
+  left: 100%;
+}
+
+.submit-button:active {
+  transform: translateY(0);
+}
+
+/* --- Divider Line --- */
+.line {
+  height: 1px;
+  width: 100%;
+  background: linear-gradient(90deg, transparent, var(--glass-border), transparent);
+  margin: 24px 0;
+  border: none;
+}
+
+/* --- Links --- */
+.anc {
+  text-decoration: none;
+  color: var(--accent-purple);
+  font-size: 15px;
+  font-weight: 600;
+  display: block;
+  text-align: center;
+  margin-top: 8px;
+  transition: var(--transition);
+  letter-spacing: 0.3px;
+}
+
+.anc:hover {
+  color: var(--accent-cyan);
+  text-shadow: 0 0 20px rgba(6, 182, 212, 0.4);
+}
+
+/* --- Footer text on auth pages --- */
+.auth-footer {
+  text-align: center;
+  margin-top: 0;
+}
+
+.auth-footer b {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--text-muted);
+  text-transform: none;
+  display: inline;
+  margin: 0;
+}
+
+/* --- Todo Page Header --- */
+.heads {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.anca {
+  display: flex;
+  align-items: center;
+}
+
+.anca a,
+.sign {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(244, 63, 94, 0.1);
+  border: 1px solid rgba(244, 63, 94, 0.2);
+  color: var(--accent-rose);
+  text-decoration: none;
+  font-size: 16px;
+  transition: var(--transition);
+}
+
+.anca a:hover,
+.sign:hover {
+  background: rgba(244, 63, 94, 0.2);
+  border-color: var(--accent-rose);
+  transform: scale(1.1);
+  box-shadow: 0 0 20px rgba(244, 63, 94, 0.2);
+}
+
+.ancaa {
+  font-size: 18px;
+  margin: 0;
+}
+
+/* --- Completed --- */
+.completed {
+  color: var(--text-muted) !important;
+  text-decoration: line-through;
+}
+
+/* --- User Greeting --- */
+.user-greeting {
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.user-greeting h1 {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.user-greeting h1 span {
+  background: var(--gradient-accent);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* --- Responsive --- */
+@media (max-width: 560px) {
+  .signup-box,
+  .signup-box1 {
+    padding: 30px 24px;
+    margin: 10px;
+    max-width: 100%;
+  }
+
+  .heading {
+    font-size: 26px;
+  }
+
+  .inp {
+    height: 48px;
+    font-size: 15px;
+  }
+
+  .submit-button {
+    height: 48px;
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 380px) {
+  .signup-box,
+  .signup-box1 {
+    padding: 24px 18px;
+  }
+
+  .heading {
+    font-size: 22px;
+  }
+}

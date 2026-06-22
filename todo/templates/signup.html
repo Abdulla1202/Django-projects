@@ -1,0 +1,61 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign Up — TaskFlow</title>
+    <meta name="description" content="Create your TaskFlow account and start managing your tasks efficiently." />
+    <link rel="stylesheet" href="{% static 'css/index.css' %}" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" />
+    <script src="https://kit.fontawesome.com/cb792c0850.js" crossorigin="anonymous"></script>
+</head>
+
+<body>
+    <div class="signup-login">
+        <div class="signup-box">
+            <form method="post">
+                {% csrf_token %}
+
+                <div style="text-align:center; margin-bottom: 16px;">
+                    <i class="fa-solid fa-bolt" style="font-size: 36px; background: linear-gradient(135deg, #8B5CF6, #06B6D4); -webkit-background-clip: text; -webkit-text-fill-color: transparent;"></i>
+                </div>
+
+                <div class="heading">Create Account</div>
+                <div class="sub-heading">Start organizing your life today</div>
+
+                <div class="line"></div>
+
+                <div class="field">
+                    <b>Username</b>
+                    <input class="inp" type="text" name="fnm" required placeholder="Choose a username" autocomplete="username" />
+                </div>
+
+                <div class="field">
+                    <b>Email</b>
+                    <input class="inp" type="email" name="emailid" required placeholder="Enter your email" autocomplete="email" />
+                </div>
+
+                <div class="field">
+                    <b>Password</b>
+                    <input class="inp" type="password" name="pwd" required placeholder="Create a password" autocomplete="new-password" />
+                </div>
+
+                <div class="field">
+                    <input class="submit-button" type="submit" value="Create Account" />
+                </div>
+
+                <div class="line"></div>
+
+                <div class="auth-footer">
+                    <b>Already have an account?</b>
+                    <a class="anc" href="/loginn">Sign In</a>
+                </div>
+
+            </form>
+        </div>
+    </div>
+</body>
+
+</html>

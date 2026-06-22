@@ -1,0 +1,56 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign In — TaskFlow</title>
+    <meta name="description" content="Sign in to your TaskFlow account to manage your tasks." />
+    <link rel="stylesheet" href="{% static 'css/index.css' %}" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" />
+    <script src="https://kit.fontawesome.com/cb792c0850.js" crossorigin="anonymous"></script>
+</head>
+
+<body>
+    <div class="signup-login">
+        <div class="signup-box1">
+            <form method="post">
+                {% csrf_token %}
+
+                <div style="text-align:center; margin-bottom: 16px;">
+                    <i class="fa-solid fa-bolt" style="font-size: 36px; background: linear-gradient(135deg, #8B5CF6, #06B6D4); -webkit-background-clip: text; -webkit-text-fill-color: transparent;"></i>
+                </div>
+
+                <div class="heading">Welcome Back</div>
+                <div class="sub-heading">Sign in to continue to TaskFlow</div>
+
+                <div class="line"></div>
+
+                <div class="field">
+                    <b>Username</b>
+                    <input class="inp" type="text" name="fnm" required placeholder="Enter your username" autocomplete="username" />
+                </div>
+
+                <div class="field">
+                    <b>Password</b>
+                    <input class="inp" type="password" name="pwd" required placeholder="Enter your password" autocomplete="current-password" />
+                </div>
+
+                <div class="field">
+                    <input class="submit-button" type="submit" value="Sign In" />
+                </div>
+
+                <div class="line"></div>
+
+                <div class="auth-footer">
+                    <b>Don't have an account?</b>
+                    <a class="anc" href="/signup">Create Account</a>
+                </div>
+
+            </form>
+        </div>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,73 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow — Your Tasks</title>
+    <meta name="description" content="Manage your tasks efficiently with TaskFlow." />
+    <link rel="stylesheet" href="{% static 'css/index.css' %}">
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" />
+    <script src="https://kit.fontawesome.com/cb792c0850.js" crossorigin="anonymous"></script>
+</head>
+
+<body>
+    <div class="signup-login">
+        <div>
+            <div class="signup-box scr">
+                <div class="heads">
+                    <div class="heading" style="text-align: left; margin-bottom: 0;">
+                        <i class="fa-solid fa-bolt" style="font-size: 22px;"></i>
+                        TaskFlow
+                    </div>
+                    <div class="anca">
+                        <a href="{% url 'signout' %}" class="sign" title="Sign Out">
+                            <i class="fa-solid fa-right-from-bracket"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="user-greeting">
+                    <h1>Hello, <span>{{user}}</span> 👋</h1>
+                </div>
+
+                <div class="task-counter">
+                    <i class="fa-solid fa-list-check"></i>
+                    Your tasks
+                </div>
+
+                <form method="post">
+                    {% csrf_token %}
+                    <input type="text" name="title" required class="todo-input inp"
+                        placeholder="✍️ What's on your mind today?" autocomplete="off">
+                    <input class="submit-button" type="submit" value="Add Task">
+                </form>
+
+                {% for todo in res %}
+                <div class="Todo {% if todo.status %}todo-green{% else %}todo-red{% endif %}">
+                    <p class="{% if todo.status %}completed{% endif %}">{{todo.title}}</p>
+
+                    <div>
+                        <a href="/edit_todo/{{todo.srno}}" title="Edit">
+                            <i class="fa-solid fa-pen-to-square"></i>
+                        </a>
+                        <a href="/delete_todo/{{todo.srno}}" title="Delete">
+                            <i class="fa-solid fa-trash"></i>
+                        </a>
+                    </div>
+                </div>
+                {% empty %}
+                <div class="empty-state">
+                    <i class="fa-regular fa-clipboard"></i>
+                    <p>No tasks yet — add one above!</p>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+    <script src="{% static 'js/todo.js' %}"></script>
+</body>
+
+</html>

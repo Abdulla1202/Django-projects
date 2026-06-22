@@ -1,0 +1,310 @@
+/* ===== TODO PAGE SPECIFIC STYLES ===== */
+
+/* --- Todo Glass Card (wider for tasks) --- */
+.signup-login .signup-box.scr {
+  max-width: 560px;
+  padding: 32px 28px;
+  max-height: 85vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* --- Custom Scrollbar --- */
+.scr::-webkit-scrollbar {
+  width: 4px;
+}
+
+.scr::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scr::-webkit-scrollbar-thumb {
+  background: rgba(139, 92, 246, 0.3);
+  border-radius: 10px;
+}
+
+.scr::-webkit-scrollbar-thumb:hover {
+  background: rgba(139, 92, 246, 0.5);
+}
+
+/* --- Todo Input --- */
+.todo-input {
+  outline: none;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1.5px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  padding: 0 18px;
+  height: 52px;
+  width: 100%;
+  color: #fff;
+  font-size: 15px;
+  font-family: inherit;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-sizing: border-box;
+  margin-bottom: 12px;
+}
+
+.todo-input:focus {
+  border-color: #8B5CF6;
+  background: rgba(139, 92, 246, 0.06);
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.15);
+}
+
+.todo-input::placeholder {
+  color: rgba(255, 255, 255, 0.35);
+}
+
+/* --- Todo Item Card --- */
+.Todo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin-top: 12px;
+  cursor: default;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  animation: taskSlideIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  opacity: 0;
+  transform: translateY(10px);
+  position: relative;
+  overflow: hidden;
+}
+
+.Todo::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  border-radius: 4px 0 0 4px;
+  transition: all 0.3s ease;
+}
+
+.Todo:hover {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(255, 255, 255, 0.15);
+  transform: translateX(4px);
+}
+
+/* Staggered animation for task items */
+.Todo:nth-child(1) { animation-delay: 0.05s; }
+.Todo:nth-child(2) { animation-delay: 0.1s; }
+.Todo:nth-child(3) { animation-delay: 0.15s; }
+.Todo:nth-child(4) { animation-delay: 0.2s; }
+.Todo:nth-child(5) { animation-delay: 0.25s; }
+.Todo:nth-child(6) { animation-delay: 0.3s; }
+.Todo:nth-child(7) { animation-delay: 0.35s; }
+.Todo:nth-child(8) { animation-delay: 0.4s; }
+.Todo:nth-child(9) { animation-delay: 0.45s; }
+.Todo:nth-child(10) { animation-delay: 0.5s; }
+
+@keyframes taskSlideIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* --- Task Text --- */
+.Todo p {
+  flex: 1;
+  font-size: 15px;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.9);
+  margin: 0;
+  padding: 0 12px;
+  word-break: break-word;
+  line-height: 1.4;
+}
+
+.Todo h5 {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.3);
+  margin: 0;
+  min-width: 20px;
+}
+
+/* --- Status Colors --- */
+.todo-green {
+  border-left: none;
+}
+
+.todo-green::before {
+  background: linear-gradient(180deg, #10B981, #059669);
+  box-shadow: 0 0 10px rgba(16, 185, 129, 0.3);
+}
+
+.todo-green p {
+  color: rgba(255, 255, 255, 0.5);
+  text-decoration: line-through;
+}
+
+.todo-red {
+  border-left: none;
+}
+
+.todo-red::before {
+  background: linear-gradient(180deg, #8B5CF6, #6366F1);
+  box-shadow: 0 0 10px rgba(139, 92, 246, 0.3);
+}
+
+/* --- Action Icons --- */
+.Todo > div:last-child {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.Todo a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  font-size: 14px;
+}
+
+/* Edit icon */
+.Todo a:first-child {
+  color: #8B5CF6;
+  background: rgba(139, 92, 246, 0.1);
+  border: 1px solid rgba(139, 92, 246, 0.15);
+}
+
+.Todo a:first-child:hover {
+  background: rgba(139, 92, 246, 0.2);
+  border-color: rgba(139, 92, 246, 0.4);
+  transform: scale(1.1);
+  box-shadow: 0 0 15px rgba(139, 92, 246, 0.2);
+  color: #A78BFA;
+}
+
+/* Delete icon */
+.Todo a:last-child {
+  color: #F43F5E;
+  background: rgba(244, 63, 94, 0.1);
+  border: 1px solid rgba(244, 63, 94, 0.15);
+}
+
+.Todo a:last-child:hover {
+  background: rgba(244, 63, 94, 0.2);
+  border-color: rgba(244, 63, 94, 0.4);
+  transform: scale(1.1);
+  box-shadow: 0 0 15px rgba(244, 63, 94, 0.2);
+  color: #FB7185;
+}
+
+.fa-trash {
+  margin-left: 0;
+}
+
+/* --- Empty State --- */
+.empty-state {
+  text-align: center;
+  padding: 40px 20px;
+  color: rgba(255, 255, 255, 0.3);
+}
+
+.empty-state i {
+  font-size: 48px;
+  margin-bottom: 16px;
+  display: block;
+  opacity: 0.5;
+}
+
+.empty-state p {
+  font-size: 15px;
+  font-weight: 400;
+}
+
+/* --- Task Counter Badge --- */
+.task-counter {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  background: rgba(139, 92, 246, 0.1);
+  border: 1px solid rgba(139, 92, 246, 0.2);
+  border-radius: 20px;
+  font-size: 13px;
+  color: #A78BFA;
+  font-weight: 500;
+  margin-bottom: 16px;
+}
+
+/* --- Completed task styling override --- */
+.completed {
+  color: rgba(255, 255, 255, 0.35) !important;
+  text-decoration: line-through;
+}
+
+/* --- Global link reset for Todo page --- */
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: all 0.3s ease;
+}
+
+a:hover {
+  color: inherit;
+}
+
+/* --- Heading h1 override --- */
+h1 {
+  color: #fff;
+  margin-bottom: 0;
+  font-size: 1.75rem;
+}
+
+/* --- Form spacing in todo --- */
+.signup-box.scr form {
+  margin-bottom: 8px;
+}
+
+/* --- Back link styling --- */
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 14px;
+  text-decoration: none;
+  margin-bottom: 20px;
+  transition: all 0.3s ease;
+}
+
+.back-link:hover {
+  color: #8B5CF6;
+  transform: translateX(-4px);
+}
+
+/* --- Responsive for todo --- */
+@media (max-width: 600px) {
+  .signup-login .signup-box.scr {
+    max-width: 100%;
+    padding: 24px 18px;
+    margin: 10px;
+  }
+
+  .Todo {
+    padding: 14px 14px;
+  }
+
+  .Todo p {
+    font-size: 14px;
+  }
+
+  .Todo a {
+    width: 30px;
+    height: 30px;
+    font-size: 12px;
+  }
+}
