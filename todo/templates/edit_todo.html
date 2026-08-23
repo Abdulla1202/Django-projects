@@ -17,18 +17,28 @@
     <div class="signup-login">
         <div class="signup-box scr" style="max-width: 500px;">
 
-            <a href="/todopage" class="back-link">
+            <a href="{% url 'todopage' %}" class="back-link">
                 <i class="fa-solid fa-arrow-left"></i> Back to tasks
             </a>
 
             <div class="heading">Edit Task</div>
             <div class="sub-heading">Update your task details below</div>
 
+            {% if messages %}
+            <div class="messages-container">
+                {% for message in messages %}
+                <div class="alert alert-{{ message.tags }}">
+                    {{ message }}
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+
             <form method="post">
                 {% csrf_token %}
                 <input type="text" name="title" required class="todo-input inp"
-                    placeholder="What is the task today?" value="{{obj.title}}" autocomplete="off">
-                <input type="hidden" name="srno" value="{{obj.srno}}">
+                    placeholder="What is the task today?" value="{{ obj.title }}" autocomplete="off" maxlength="200">
+                <input type="hidden" name="srno" value="{{ obj.srno }}">
 
                 <input class="submit-button" type="submit" value="Update Task">
             </form>

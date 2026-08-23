@@ -25,6 +25,16 @@
                 <div class="heading">Create Account</div>
                 <div class="sub-heading">Start organizing your life today</div>
 
+                {% if messages %}
+                <div class="messages-container">
+                    {% for message in messages %}
+                    <div class="alert alert-{{ message.tags }}">
+                        {{ message }}
+                    </div>
+                    {% endfor %}
+                </div>
+                {% endif %}
+
                 <div class="line"></div>
 
                 <div class="field">
@@ -39,7 +49,7 @@
 
                 <div class="field">
                     <b>Password</b>
-                    <input class="inp" type="password" name="pwd" required placeholder="Create a password" autocomplete="new-password" />
+                    <input class="inp" type="password" name="pwd" required placeholder="Create a password (min 6 chars)" autocomplete="new-password" />
                 </div>
 
                 <div class="field">
@@ -50,7 +60,7 @@
 
                 <div class="auth-footer">
                     <b>Already have an account?</b>
-                    <a class="anc" href="/loginn">Sign In</a>
+                    <a class="anc" href="{% url 'loginn' %}">Sign In</a>
                 </div>
 
             </form>

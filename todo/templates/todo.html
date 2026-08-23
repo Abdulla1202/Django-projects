@@ -30,30 +30,40 @@
                 </div>
 
                 <div class="user-greeting">
-                    <h1>Hello, <span>{{user}}</span> 👋</h1>
+                    <h1>Hello, <span>{{ user }}</span> 👋</h1>
                 </div>
+
+                {% if messages %}
+                <div class="messages-container">
+                    {% for message in messages %}
+                    <div class="alert alert-{{ message.tags }}">
+                        {{ message }}
+                    </div>
+                    {% endfor %}
+                </div>
+                {% endif %}
 
                 <div class="task-counter">
                     <i class="fa-solid fa-list-check"></i>
-                    Your tasks
+                    {{ res|length }} task{{ res|length|pluralize }}
                 </div>
 
                 <form method="post">
                     {% csrf_token %}
                     <input type="text" name="title" required class="todo-input inp"
-                        placeholder="✍️ What's on your mind today?" autocomplete="off">
+                        placeholder="✍️ What's on your mind today?" autocomplete="off" maxlength="200">
                     <input class="submit-button" type="submit" value="Add Task">
                 </form>
 
                 {% for todo in res %}
                 <div class="Todo {% if todo.status %}todo-green{% else %}todo-red{% endif %}">
-                    <p class="{% if todo.status %}completed{% endif %}">{{todo.title}}</p>
+                    <p class="{% if todo.status %}completed{% endif %}">{{ todo.title }}</p>
 
                     <div>
-                        <a href="/edit_todo/{{todo.srno}}" title="Edit">
+                        <a href="{% url 'edit_todo' todo.srno %}" title="Edit">
                             <i class="fa-solid fa-pen-to-square"></i>
                         </a>
-                        <a href="/delete_todo/{{todo.srno}}" title="Delete">
+                        <a href="{% url 'delete_todo' todo.srno %}" title="Delete" onclick="return confirm('Delete this task?')">
                             <i class="fa-solid fa-trash"></i>
                         </a>
                     </div>

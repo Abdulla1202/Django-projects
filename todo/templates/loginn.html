@@ -25,6 +25,16 @@
                 <div class="heading">Welcome Back</div>
                 <div class="sub-heading">Sign in to continue to TaskFlow</div>
 
+                {% if messages %}
+                <div class="messages-container">
+                    {% for message in messages %}
+                    <div class="alert alert-{{ message.tags }}">
+                        {{ message }}
+                    </div>
+                    {% endfor %}
+                </div>
+                {% endif %}
+
                 <div class="line"></div>
 
                 <div class="field">
@@ -45,7 +55,7 @@
 
                 <div class="auth-footer">
                     <b>Don't have an account?</b>
-                    <a class="anc" href="/signup">Create Account</a>
+                    <a class="anc" href="{% url 'signup' %}">Create Account</a>
                 </div>
 
             </form>
