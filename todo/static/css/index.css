@@ -407,3 +407,18 @@ b, label, .field-label {
   border: 1px solid rgba(6, 182, 212, 0.3);
   color: #67E8F9;
 }
+
+.alert-fade-out {
+  animation: alertFadeOut 0.5s ease forwards;
+}
+
+@keyframes alertFadeOut {
+  to {
+    opacity: 0;
+    transform: translateY(-10px);
+    margin-bottom: 0;
+    padding: 0 16px;
+    max-height: 0;
+    border-width: 0;
+  }
+}
