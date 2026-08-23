@@ -80,7 +80,7 @@ def loginn(request):
     return render(request, 'loginn.html')
 
 
-@login_required(login_url='loginn')
+@login_required(login_url='/loginn/')
 def todo(request):
     if request.method == 'POST':
         title = request.POST.get('title', '').strip()
@@ -96,7 +96,7 @@ def todo(request):
     return render(request, 'todo.html', {'res': res})
 
 
-@login_required(login_url='loginn')
+@login_required(login_url='/loginn/')
 def delete_todo(request, srno):
     """Delete a todo — only if it belongs to the logged-in user."""
     try:
@@ -108,7 +108,7 @@ def delete_todo(request, srno):
     return redirect('todopage')
 
 
-@login_required(login_url='loginn')
+@login_required(login_url='/loginn/')
 def edit_todo(request, srno):
     """Edit a todo — only if it belongs to the logged-in user."""
     try:
@@ -131,7 +131,7 @@ def edit_todo(request, srno):
     return render(request, 'edit_todo.html', {'obj': obj})
 
 
-@login_required(login_url='loginn')
+@login_required(login_url='/loginn/')
 def signout(request):
     logout(request)
     messages.success(request, 'You have been signed out.')
