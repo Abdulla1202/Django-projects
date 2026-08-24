@@ -1,11 +1,10 @@
 from django.shortcuts import render, redirect
-from django.http import HttpResponse, Http404
 from django.contrib.auth.models import User
 from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.decorators import login_required
+from django.views.decorators.http import require_POST
 from django.contrib import messages
 from todo import models
-from todo.models import TODOO
 
 
 def home(request):
@@ -24,34 +23,33 @@ def signup(request):
         # Validation
         if not fnm or not emailid or not pwd:
             messages.error(request, 'All fields are required.')
-            return render(request, 'signup.html')
+            return render(request, 'signup.html', {'fnm': fnm, 'emailid': emailid})
 
         if len(pwd) < 6:
             messages.error(request, 'Password must be at least 6 characters.')
-            return render(request, 'signup.html')
+            return render(request, 'signup.html', {'fnm': fnm, 'emailid': emailid})
 
         # Check if username already exists
         if User.objects.filter(username=fnm).exists():
             messages.error(request, 'Username already taken. Please choose another.')
-            return render(request, 'signup.html')
+            return render(request, 'signup.html', {'emailid': emailid})
 
         # Check if email already exists
         if User.objects.filter(email=emailid).exists():
             messages.error(request, 'Email already registered. Please login instead.')
-            return render(request, 'signup.html')
+            return render(request, 'signup.html', {'fnm': fnm})
 
         try:
-            my_user = User.objects.create_user(
+            User.objects.create_user(
                 username=fnm,
                 email=emailid,
                 password=pwd
             )
-            my_user.save()
             messages.success(request, 'Account created successfully! Please login.')
             return redirect('loginn')
         except Exception:
             messages.error(request, 'Something went wrong. Please try again.')
-            return render(request, 'signup.html')
+            return render(request, 'signup.html', {'fnm': fnm, 'emailid': emailid})
 
     return render(request, 'signup.html')
 
@@ -72,7 +70,9 @@ def loginn(request):
         userr = authenticate(request, username=fnm, password=pwd)
         if userr is not None:
             login(request, userr)
-            return redirect('todopage')
+            # Handle 'next' redirect parameter
+            next_url = request.GET.get('next', 'todopage')
+            return redirect(next_url)
         else:
             messages.error(request, 'Invalid username or password.')
             return render(request, 'loginn.html')
@@ -97,12 +97,26 @@ def todo(request):
 
 
 @login_required(login_url='/loginn/')
+@require_POST
 def delete_todo(request, srno):
-    """Delete a todo — only if it belongs to the logged-in user."""
+    """Delete a todo via POST only — safe from CSRF and link prefetching."""
     try:
         obj = models.TODOO.objects.get(srno=srno, user=request.user)
         obj.delete()
         messages.success(request, 'Task deleted.')
+    except models.TODOO.DoesNotExist:
+        messages.error(request, 'Task not found.')
+    return redirect('todopage')
+
+
+@login_required(login_url='/loginn/')
+@require_POST
+def toggle_todo(request, srno):
+    """Toggle task completed/pending status."""
+    try:
+        obj = models.TODOO.objects.get(srno=srno, user=request.user)
+        obj.status = not obj.status
+        obj.save()
     except models.TODOO.DoesNotExist:
         messages.error(request, 'Task not found.')
     return redirect('todopage')

@@ -2,19 +2,17 @@ from django.db import models
 from django.contrib.auth.models import User
 
 
-
-
 class TODOO(models.Model):
-    srno=models.AutoField(auto_created=True,primary_key=True)
-    title= models.CharField(max_length=200)
+    srno = models.AutoField(auto_created=True, primary_key=True)
+    title = models.CharField(max_length=200)
     date = models.DateTimeField(auto_now_add=True)
-    status = models.BooleanField(default=False,blank=True,)
-    user = models.ForeignKey( User, on_delete=models.CASCADE)
-    
-    
-    
-    
-    
-    
-    
-    
+    status = models.BooleanField(default=False, blank=True)
+    user = models.ForeignKey(User, on_delete=models.CASCADE)
+
+    class Meta:
+        ordering = ['-date']
+        verbose_name = 'Task'
+        verbose_name_plural = 'Tasks'
+
+    def __str__(self):
+        return self.title

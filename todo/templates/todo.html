@@ -57,15 +57,31 @@
 
                 {% for todo in res %}
                 <div class="Todo {% if todo.status %}todo-green{% else %}todo-red{% endif %}">
+
+                    <form method="post" action="{% url 'toggle_todo' todo.srno %}" style="margin:0;">
+                        {% csrf_token %}
+                        <button type="submit" class="toggle-btn" title="{% if todo.status %}Mark Pending{% else %}Mark Done{% endif %}">
+                            {% if todo.status %}
+                            <i class="fa-solid fa-circle-check"></i>
+                            {% else %}
+                            <i class="fa-regular fa-circle"></i>
+                            {% endif %}
+                        </button>
+                    </form>
+
                     <p class="{% if todo.status %}completed{% endif %}">{{ todo.title }}</p>
 
                     <div>
                         <a href="{% url 'edit_todo' todo.srno %}" title="Edit">
                             <i class="fa-solid fa-pen-to-square"></i>
                         </a>
-                        <a href="{% url 'delete_todo' todo.srno %}" title="Delete" onclick="return confirm('Delete this task?')">
-                            <i class="fa-solid fa-trash"></i>
-                        </a>
+                        <form method="post" action="{% url 'delete_todo' todo.srno %}" style="display:inline; margin:0;"
+                            onsubmit="return confirm('Delete this task?')">
+                            {% csrf_token %}
+                            <button type="submit" class="delete-btn" title="Delete">
+                                <i class="fa-solid fa-trash"></i>
+                            </button>
+                        </form>
                     </div>
                 </div>
                 {% empty %}

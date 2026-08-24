@@ -10,12 +10,16 @@ django.setup()
 
 from django.contrib.auth.models import User
 
-username = os.environ.get('DJANGO_SUPERUSER_USERNAME', 'admin')
+username = os.environ.get('DJANGO_SUPERUSER_USERNAME')
 email = os.environ.get('DJANGO_SUPERUSER_EMAIL', 'admin@taskflow.com')
-password = os.environ.get('DJANGO_SUPERUSER_PASSWORD', 'admin123')
+password = os.environ.get('DJANGO_SUPERUSER_PASSWORD')
 
-if not User.objects.filter(username=username).exists():
-    User.objects.create_superuser(username=username, email=email, password=password)
-    print(f'Superuser "{username}" created successfully!')
+# Only create superuser if both username and password are provided via env vars
+if username and password:
+    if not User.objects.filter(username=username).exists():
+        User.objects.create_superuser(username=username, email=email, password=password)
+        print(f'Superuser "{username}" created successfully!')
+    else:
+        print(f'Superuser "{username}" already exists, skipping.')
 else:
-    print(f'Superuser "{username}" already exists, skipping.')
+    print('DJANGO_SUPERUSER_USERNAME or DJANGO_SUPERUSER_PASSWORD not set, skipping superuser creation.')

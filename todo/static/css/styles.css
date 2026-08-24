@@ -308,3 +308,49 @@ h1 {
     font-size: 12px;
   }
 }
+
+/* --- Toggle & Delete Buttons --- */
+.toggle-btn,
+.delete-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 16px;
+  background: transparent;
+  flex-shrink: 0;
+}
+
+.toggle-btn {
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 20px;
+}
+
+.toggle-btn:hover {
+  color: #10B981;
+  transform: scale(1.2);
+}
+
+.todo-green .toggle-btn {
+  color: #10B981;
+}
+
+.delete-btn {
+  color: #F43F5E;
+  background: rgba(244, 63, 94, 0.1);
+  border: 1px solid rgba(244, 63, 94, 0.15);
+  font-size: 14px;
+}
+
+.delete-btn:hover {
+  background: rgba(244, 63, 94, 0.2);
+  border-color: rgba(244, 63, 94, 0.4);
+  transform: scale(1.1);
+  box-shadow: 0 0 15px rgba(244, 63, 94, 0.2);
+  color: #FB7185;
+}
